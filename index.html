@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-g" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#000000" />
+    <meta
+      name="description"
+      content="JOS International Garment Showcase Website"
+    />
+    <title>JOS International</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'jos-blue': '#1E3A8A',
+              'jos-grey': '#4A5568',
+              'jos-gold': '#D5A021',
+              'site-blue': '#EFF6FF',
+              'jos-dark-blue': '#1A202C',
+              'off-white': '#FDFDFD',
+            },
+            animation: {
+              'fade-out': 'fadeOut 0.5s ease-out forwards',
+              'fade-in-scale': 'fadeInScale 1s ease-out forwards',
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      .nav-link-underline {
+        position: relative;
+        text-decoration: none;
+      }
+      .nav-link-underline::after {
+        content: '';
+        position: absolute;
+        width: 100%;
+        transform: scaleX(0);
+        height: 1px;
+        bottom: 0;
+        left: 0;
+        background-color: #1E3A8A;
+        transform-origin: bottom right;
+        transition: transform 0.25s ease-out;
+      }
+      .nav-link-underline:hover::after {
+        transform: scaleX(1);
+        transform-origin: bottom left;
+      }
+       @keyframes fadeInScale {
+        0% {
+          opacity: 0;
+          transform: scale(0.95);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      @keyframes fadeOut {
+        from { opacity: 1; }
+        to { opacity: 0; visibility: hidden; }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.1.1/",
+    "react/": "https://esm.sh/react@^19.1.1/",
+    "react": "https://esm.sh/react@^19.1.1"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-site-blue text-jos-grey font-sans">
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
